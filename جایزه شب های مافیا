@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دریافت جایزه شب‌های مافیا</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap');
+  
+  body{
+    font-family:'Vazirmatn', system-ui, -apple-system, sans-serif;
+    margin:0; padding:20px;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color:#fff; display:flex; align-items:center; justify-content:center; min-height:100vh;
+  }
+  .container{
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 30px 20px;
+    text-align: center;
+    max-width: 400px; width:100%;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  }
+  h1 { color: #fca311; margin-bottom: 10px; font-size: 1.5rem; }
+  p { color: #e0e1dd; font-size: 0.95rem; line-height: 1.6; margin-bottom: 25px; }
+  .input-group { margin-bottom: 20px; text-align: right; }
+  .input-group label { display: block; margin-bottom: 8px; font-size: 0.9rem; color: #9ba4b5; }
+  input {
+    width: 100%; padding: 14px; border-radius: 10px; border: 1px solid #3e4a61;
+    background: #0f172a; color: #fff; font-family: inherit; font-size: 1rem;
+    box-sizing: border-box; transition: 0.3s;
+  }
+  input:focus { outline: none; border-color: #fca311; box-shadow: 0 0 8px rgba(252, 163, 17, 0.3); }
+  button {
+    width: 100%; padding: 15px; border: none; border-radius: 10px;
+    font-family: inherit; font-size: 1.1rem; font-weight: bold; cursor: pointer;
+    transition: 0.3s; margin-top: 10px;
+  }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  #submitBtn { background: linear-gradient(90deg, #fca311, #ff8c00); color: #000; }
+  #submitBtn:not(:disabled):hover { transform: scale(1.02); box-shadow: 0 4px 15px rgba(252, 163, 17, 0.4); }
+  .note { font-size: 0.75rem; color: #6b7280; margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>🎭 جایزه شب‌های مافیا 🎭</h1>
+  <p>برای شرکت در قرعه‌کشی و دریافت جایزه، کد اختصاصی خود را وارد کنید.</p>
+  
+  <div class="input-group">
+    <label for="code">کد جایزه:</label>
+    <input id="code" type="text" placeholder="کد خود را وارد کنید" autocomplete="off">
+  </div>
+
+  <button id="submitBtn" disabled>دریافت جایزه</button>
+  
+  <p class="note">این صفحه صرفاً یک شوخی است و هیچ اطلاعاتی ذخیره یا ارسال نمی‌شود.</p>
+</div>
+
+<script>
+const codeInput = document.getElementById('code');
+const submitBtn = document.getElementById('submitBtn');
+
+codeInput.addEventListener('input', function() {
+    // فعال شدن دکمه فقط اگر حداقل ۳ کاراکتر وارد شده باشد
+    submitBtn.disabled = this.value.trim().length < 3;
+});
+
+submitBtn.addEventListener('click', function() {
+    this.innerHTML = 'در حال بررسی... ⏳';
+    this.disabled = true;
+    
+    setTimeout(() => {
+        this.innerHTML = '🎉 تبریک! شما برنده شدید 🎉';
+        this.style.background = '#22c55e';
+        this.style.color = '#fff';
+    }, 2000);
+});
+</script>
+
+</body>
+</html>
